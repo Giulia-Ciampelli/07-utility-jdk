@@ -1,0 +1,55 @@
+package com.amazon.utilityjdk.es8.ui;
+
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.Iterator;
+import java.util.List;
+
+import com.amazon.utilityjdk.es8.model.Persona;
+import com.amazon.utilityjdk.es8.utils.ComparatorByName;
+import com.amazon.utilityjdk.es8.utils.ComparatorByNameSurname;
+
+public class TestComparator {
+
+	public static void main(String[] args) {
+
+		try {
+			List<String> nomi = Arrays.asList("Mario", "Laura", "Andrea", "Barbara");
+			Collections.sort(nomi);
+			
+			for (String nome : nomi) {
+				System.out.println(nome);
+			}
+			
+			List<Integer> numeri = Arrays.asList(3, 1, 7, -2);
+			Collections.sort(numeri);
+			Iterator<Integer> numeriit = numeri.iterator();
+			
+			while (numeriit.hasNext()) {
+				Integer integer = (Integer) numeriit.next();
+				System.out.println(integer);
+			}
+			
+			List<Persona> persone = Arrays.asList(new Persona("Mario", "Rossi"), new Persona("Anna", "Rossi"), new Persona("Anna", "Verdi"), new Persona("Claudia", "Bianchi"));
+			Collections.sort(persone); // per fare il sort di oggetti, dobbiamo implementare l'interfaccia comparable nella classe
+			System.out.println("\nPersone ordinate per cognome:");
+			printPersone(persone);
+			Collections.sort(persone, new ComparatorByName());
+			System.out.println("\nPersone ordinate per nome:");
+			printPersone(persone);
+			Collections.sort(persone, new ComparatorByNameSurname());
+			System.out.println("\nPersone ordinate per nome e cognome:");
+			printPersone(persone);
+		}
+		catch (Exception e) {
+			e.printStackTrace();
+		}
+	}
+
+	private static void printPersone(List<Persona> persone) {
+		
+		for (Persona persona : persone) {
+			System.out.println(persona);
+		}
+	}
+}
